@@ -1,0 +1,228 @@
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link href='https://fonts.googleapis.com/css?family=Anaheim' rel='stylesheet'>
+        <link rel="stylesheet" href="css/theme.css">
+        <style>
+            .profile-image{
+                
+            }
+            .profile-image>img{
+                display: block;
+                height: 150px;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Modal -->
+        <div class="modal fade" id="userModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <form id="userForm">
+                        <div class="modal-body">
+                            <h5>Choose your avatar</h5>
+                            <div id="avatarCarousel" class="carousel slide">
+                                <div class="carousel-inner">
+                                    <div class="carousel-item active">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/base.png" alt="" name="base">
+                                            <h5>Base</h5>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/baggie.png" alt="" name="baggie">
+                                            <h5>Baggie</h5>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/bucket.png" alt="" name="bucket">
+                                            <h5>Bucket</h5>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/cold.png" alt="" name="cold">
+                                            <h5>Bean</h5>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/cowboy.png" alt="" name="cowboy">
+                                            <h5>Cowboy</h5>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/gunman.png" alt="" name="gunman">
+                                            <h5>Gunner</h5>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/matador.png" alt="" name="matador">
+                                            <h5>Matador</h5>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/pirate.png" alt="" name="pirate">
+                                            <h5>Pirate</h5>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/censored m.png" alt="" name="censored m">
+                                            <h5>Censored (M)</h5>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/censored f.png" alt="" name="censored f">
+                                            <h5>Censored (F)</h5>
+                                        </div>
+                                    </div>
+                                    <div class="carousel-item">
+                                        <div class="profile-image d-flex flex-column align-items-center justify-content-center">
+                                            <img src="img/profiles/mugshot.png" alt="" name="mugshot">
+                                            <h5>Mugshot</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="carousel-control-prev" type="button" data-bs-target="#avatarCarousel" data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#avatarCarousel" data-bs-slide="next">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
+                            </div>
+                            <input type="hidden" id="userAvatar" value="img/profiles/base.png">
+                            <h5>Name</h5>
+                            <input type="text" class="form-control" id="name" required minlength="2">
+                        </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary" disabled id="userSubmitBtn">Save</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="container vh-100">
+            <div class="row">
+                <div class="col-sm-2">
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#userModal">
+                        Set avatar
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            $(document).ready(function(){
+                var voterName = localStorage.getItem('voterName');;
+                var voterAvatar = localStorage.getItem('voterAvatar');
+                $(document)
+                .on('input','#name', function(){
+                    let len = $(this).val().trim().length
+                    console.log(len)
+                    if(len == 0 || len < 2){
+                        $('#userSubmitBtn').attr('disabled',true);
+                    }else{
+                        $('#userSubmitBtn').removeAttr('disabled');
+                    }
+                })
+                .on('submit','#userForm', async function(e){
+                    e.preventDefault()
+                    let avatar = $('#userAvatar').val();
+                    let name = $('#name').val();
+                    let available = await checkNameAvailability(name);
+                    if(!available){
+                        alert("name taken");
+                        return;
+                    }else{
+                        let savename = await saveName(name);
+                        if(savename){
+                            alert("name registered")
+                        }
+                    }
+                    localStorage.setItem('voterName',name);
+                    localStorage.setItem('voterAvatar', avatar);
+                    voterName = name
+                    voterAvatar = avatar
+                    $('#userModal').modal('hide');
+                })
+                init();
+                function init(){
+                    if (voterName && voterAvatar) {
+                        $('#voterNameDisplay').text(voterName);
+                        $('#voterAvatarDisplay').attr('src', voterAvatar);
+                    } else {
+                        $('#userModal').modal('show');
+                    }
+                    
+                    /* fetch('https://script.google.com/macros/s/AKfycbwDDYaq8hdQuckTqsQulBPDHBqoFBA6ChbJv1FWFajtAEKcLcVnHQ2R_svtld6MkFNgzg/exec', {
+                    method: 'POST',
+                    mode: "no-cors",
+                    body: JSON.stringify({
+                        method:'create',
+                        name: 'Juan',
+                        vote1: 'Option A',
+                        vote2: 'Option B',
+                        vote3: 'Option C',
+                        week: 'Week 3',
+                        day: 'Wednesday',
+                        custom: 'Extra notes here',
+                        promo: 'pmo'
+                    }),
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                    }); */
+
+                }
+                async function checkNameAvailability(name){
+                    const response = await fetch('https://script.google.com/macros/s/AKfycbxjuTtIBbyEvYuEvPtdjlFpRlotbTHVCbFWn0_VkFKC30bMeqzyEmLWtIxkYeEJDQguhQ/exec', {
+                        method: 'POST',
+                        body: JSON.stringify({ method: 'getUser' }),
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    const text = await response.text(); // Google Apps Script returns raw text
+                    let names = [];
+
+                    try {
+                        names = JSON.parse(text);
+                    } catch (err) {
+                        console.log(names, text)
+                        console.error("Failed to parse names:", err);
+                        return true; // Assume available if we can't check
+                    }
+
+                    return !names.includes(name);
+                }
+                async function saveName(name){
+                    const response = await fetch('https://script.google.com/macros/s/AKfycbxjuTtIBbyEvYuEvPtdjlFpRlotbTHVCbFWn0_VkFKC30bMeqzyEmLWtIxkYeEJDQguhQ/exec', {
+                        method: 'POST',
+                        body: JSON.stringify({ method: 'createUser', name: name }),
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    const text = await response.text();
+                    return text == "Created";
+                }
+
+            
+            })
+        </script>
+    </body>
+</html>
