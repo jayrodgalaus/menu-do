@@ -188,7 +188,7 @@
 
                 }
                 async function checkNameAvailability(name){
-                    const response = await fetch('https://script.google.com/macros/s/AKfycbxjuTtIBbyEvYuEvPtdjlFpRlotbTHVCbFWn0_VkFKC30bMeqzyEmLWtIxkYeEJDQguhQ/exec', {
+                    const response = await fetch('https://script.google.com/macros/s/AKfycbyfF7K1_2_yOQ-gj3PZg2weqExzOIg3ai_OAKZ8_sKAk2GX-dx-HhS95VNJ8b8k7N2dgg/exec', {
                         method: 'POST',
                         body: JSON.stringify({ method: 'getUser' }),
                         headers: {
@@ -210,7 +210,7 @@
                     return !names.includes(name);
                 }
                 async function saveName(name){
-                    const response = await fetch('https://script.google.com/macros/s/AKfycbxjuTtIBbyEvYuEvPtdjlFpRlotbTHVCbFWn0_VkFKC30bMeqzyEmLWtIxkYeEJDQguhQ/exec', {
+                    const response = await fetch('https://script.google.com/macros/s/AKfycbyfF7K1_2_yOQ-gj3PZg2weqExzOIg3ai_OAKZ8_sKAk2GX-dx-HhS95VNJ8b8k7N2dgg/exec', {
                         method: 'POST',
                         body: JSON.stringify({ method: 'createUser', name: name }),
                         headers: {
